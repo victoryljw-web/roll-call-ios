@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="班长点名助手" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+  <link rel="icon" type="image/png" href="./icon-180.png" />
+  <title>班长点名助手</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header">
+      <h1 class="header-title">班长点名助手</h1>
+      <button type="button" id="toggleImportBtn" class="btn btn-outline">导入名单</button>
+    </header>
+    <main class="main">
+      <section id="importCard" class="card">
+        <h2 class="import-title">导入学生名单</h2>
+        <p class="import-hint">每行一个姓名，或用逗号/空格分隔，也可选择文本文件</p>
+        <textarea id="namesInput" class="import-textarea" placeholder="例如：&#10;张三&#10;李四&#10;王五"></textarea>
+        <input id="fileInput" type="file" accept="text/*,.txt,.csv" hidden />
+        <div class="import-actions">
+          <button type="button" id="pickFileBtn" class="btn btn-secondary">选择文件</button>
+          <button type="button" id="startBtn" class="btn btn-primary">开始点名</button>
+        </div>
+      </section>
+      <section id="studentList"></section>
+    </main>
+    <footer id="footerBar" class="footer">
+      <span id="progressText" class="progress-text">已点 0 / 0 人</span>
+      <div class="footer-actions">
+        <button type="button" id="resetBtn" class="btn btn-secondary">重置点名</button>
+        <button type="button" id="summaryBtn" class="btn btn-primary">查看统计</button>
+      </div>
+    </footer>
+  </div>
+  <div id="summaryModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <h2 class="modal-title">点名统计结果</h2>
+      <div class="modal-body">
+        <div id="statsGrid" class="stats-grid"></div>
+        <div id="summaryDetails" class="detail-box"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="backBtn" class="btn btn-secondary">返回修改</button>
+        <button type="button" id="copyBtn" class="btn btn-primary">复制结果</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

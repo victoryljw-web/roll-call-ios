@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>安装班长点名助手（iPhone 免 App Store）</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; background: #f8fafc; color: #0f172a; padding: 24px 16px 40px; }
+    .box { max-width: 480px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 22px 18px; }
+    .hero { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .hero img { width: 64px; height: 64px; border-radius: 15px; }
+    .hero h1 { font-size: 20px; margin: 0 0 4px; }
+    .hero p { font-size: 13px; color: #64748b; margin: 0; }
+    .btn { display: block; width: 100%; text-align: center; text-decoration: none; border: none; border-radius: 12px; padding: 13px 16px; font-size: 15px; font-weight: 700; margin-bottom: 10px; cursor: pointer; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-outline { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin-top: 14px; font-size: 13px; line-height: 1.7; color: #334155; }
+    .card h3 { font-size: 14px; margin: 0 0 6px; color: #0f172a; }
+    .url-row { display: flex; gap: 8px; margin-top: 8px; }
+    .url-row input { flex: 1; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; }
+    .url-row button { padding: 9px 12px; border: none; border-radius: 8px; background: #0f172a; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
+    ol { margin: 0; padding-left: 18px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="hero">
+      <img src="./icon-180.png" alt="icon" />
+      <div>
+        <h1>班长点名助手 iOS 版</h1>
+        <p>免 App Store ・ 永不掉签 ・ 全屏桌面图标</p>
+      </div>
+    </div>
+    <a id="profileLink" class="btn btn-primary" href="./rollcall.mobileconfig">下载 iOS 描述文件（一键装到桌面）</a>
+    <a class="btn btn-outline" href="./index.html">直接打开应用（或 Safari 添加到主屏幕）</a>
+    <div class="card">
+      <h3>iPhone 描述文件安装步骤（务必用 Safari 打开本页）</h3>
+      <ol>
+        <li>点击上方蓝色按钮，弹窗点「允许」下载描述文件。</li>
+        <li>打开 iPhone「设置」-> 顶部「已下载描述文件」（或 通用 -> VPN与设备管理）。</li>
+        <li>点击「班长点名助手」-> 右上角「安装」-> 输入锁屏密码确认 -> 完成，返回桌面即可全屏使用。</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>高级：绑定你的永久 HTTPS 网址生成脱离电脑离线版描述文件</h3>
+      <div class="url-row">
+        <input id="customUrl" type="url" placeholder="https://你的网站.pages.dev/" />
+        <button type="button" id="genBtn">下载描述文件</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.getElementById('genBtn').addEventListener('click', function () {
+      var u = document.getElementById('customUrl').value.trim();
+      if (!/^https?:\/\//i.test(u)) return alert('请输入以 https:// 开头的完整网址');
+      location.href = '/app.mobileconfig?url=' + encodeURIComponent(u);
+    });
+  </script>
+</body>
+</html>
